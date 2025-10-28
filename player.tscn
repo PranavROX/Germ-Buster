@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2tw7tyul8vh"]
+
+[ext_resource type="Script" uid="uid://dbsqlldgxdr5o" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://brfdc5crxmi31" path="res://boy-clipart-4-free-svg-file.png" id="2_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 87.56
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_onrkg")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="SanitizerTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="SanitizerTimer" to="." method="_on_sanitizer_timer_timeout"]

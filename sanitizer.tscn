@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://0sxta5q2nxd8"]
+
+[ext_resource type="Texture2D" uid="uid://hxvgys6cdmk3" path="res://6dc98fcb0bc052ecf0d4ecd35779cda3-removebg-preview.png" id="1_2h8ox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h8ox"]
+
+[node name="Area2D" type="Area2D" groups=["sanitizers"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["sanitizers"]]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_2h8ox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["sanitizers"]]
+shape = SubResource("RectangleShape2D_2h8ox")

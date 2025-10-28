@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwi0mwcrslelw"]
+
+[ext_resource type="Texture2D" uid="uid://dpcdlovi0025k" path="res://aple-removebg-preview.png" id="1_8txok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8txok"]
+
+[node name="Area2D" type="Area2D" groups=["food"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["food"]]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_8txok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["food"]]
+shape = SubResource("RectangleShape2D_8txok")

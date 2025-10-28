@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dobl6vfideylc"]
+
+[ext_resource type="Script" uid="uid://cj6ehx2d0njbn" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://nq586wjfajqc" path="res://bacteria.svg" id="2_4gyqm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+radius = 91.11
+
+[node name="Enemy" type="Area2D" groups=["enemies"]]
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["enemies"]]
+modulate = Color(0.941176, 0.133333, 1, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_4gyqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+modulate = Color(0.584314, 0.686275, 0.0588235, 1)
+shape = SubResource("CircleShape2D_4gyqm")
+one_way_collision_margin = 0.0
+debug_color = Color(0.228076, 0.628318, 0.326787, 0.42)

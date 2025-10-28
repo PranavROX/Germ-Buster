@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfqvj7pv812xj"]
+
+[ext_resource type="Script" uid="uid://dst85jvnnaglp" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b2tw7tyul8vh" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cgntaobm8ubqk" path="res://bk.jpg" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://df7v10ryuqri8" path="res://download-removebg-preview.png" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://entw7b5402o4" path="res://child-410847.mp3" id="5_lquwl"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0xm2m")
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(50, 50)
+texture = ExtResource("2_1bvp3")
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(125, 121)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
+
+[node name="LivesContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -542.0
+offset_bottom = 148.0
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 8
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/LivesContainer"]
+layout_mode = 2
+texture = ExtResource("3_h2yge")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/LivesContainer"]
+layout_mode = 2
+texture = ExtResource("3_h2yge")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/LivesContainer"]
+layout_mode = 2
+texture = ExtResource("3_h2yge")
+
+[node name="ScoreTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_lquwl")
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
